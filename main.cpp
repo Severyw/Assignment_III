@@ -74,6 +74,6 @@ int main(int argc, char* argv[]) {
     }
 
     const auto plan = make_plan(scenario.jobs, scenario.sheet_budget, {level, &std::cerr});
-    const auto report = summarize(plan, scenario.price_per_sheet_micros);
+        const auto report = summarize(plan, scenario.price_per_sheet_micros);
     std::cout << render_report(plan, report);
 }

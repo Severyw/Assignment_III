@@ -22,7 +22,7 @@ std::vector<Job> collect_valid(const std::vector<Job>& jobs,
 
 void prioritize(std::vector<Job>& jobs) {
     std::stable_sort(jobs.begin(), jobs.end(), [](const Job& left, const Job& right) {
-        return left.priority < right.priority;
+        return left.priority > right.priority;
     });
 }
 
@@ -46,6 +46,11 @@ Plan make_plan(const std::vector<Job>& jobs, int sheet_budget, Diagnostics diagn
     Plan plan{{}, {}, {}, sheet_budget};
     auto valid = collect_valid(jobs, plan, diagnostics);
     prioritize(valid);
+    for (std::size_t i = 0; i < valid.size(); ++i) {
+        log_event(diagnostics, "DEBUG", "prioritized", valid[i].id,
+                  "position=" + std::to_string(i) +
+                  " priority=" + std::to_string(static_cast<int>(valid[i].priority)));
+    }
     for (const auto& job : valid) {
         consider_job(job, plan, diagnostics);
     }
